@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VerstaMind | Luxury Real Estate</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Style -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay">
+    <div class="search-box">
+      <input type="search" placeholder="Type your keyword" />
+      <button><i class="fa fa-search"></i></button>
+      <span class="close-search">&times;</span>
+    </div>
+  </div>
+
+  <main class="main-wrapper">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="logo">
+        <span class="logo-box">V</span>
+        <span class="logo-text1">VerstaMind</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="nav-item active">Find & Home</a>
+        <a href="#" class="nav-item">Mortgage</a>
+        <a href="#" class="nav-item">About Us</a>
+      </nav>
+      <div class="profile-icon search-btn">
+        <i class="fa fa-search"></i>
+      </div>
+      <div class="menu-toggle">☰</div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-info">
+        <h1 class="hero-title">Your Home & <span>Savings</span></h1>
+        <p class="hero-subtitle">
+          We are the platform that provides your luxury property.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-black">Get Started</button>
+          <button class="btn-play">▶</button>
+        </div>
+      </div>
+      <div class="floating-card">
+        <div class="card-inner">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80"
+            alt="Luxury Property" />
+          <div class="price-label">$1,250,000</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HERO SECTION 1 - Transform Spaces -->
+  <div class="hero-section1">
+    <div class="container">
+      <h1 class="headline">
+        <span class="headline-text">Transform</span>
+        <span class="art-icon-wrap">
+          <img src="https://archipix-theme.vercel.app/_nuxt/headline-img.CYaSkrvo.jpg" class="art-icon" alt="">
+        </span>
+
+        <span class="headline-text">Spaces</span>
+        <br>
+        <span class="headline-text1">into Works of Art</span>
+      </h1>
+      <p class="subhead">
+        Our team of expert designers works closely with clients to create unique, functional and beautiful spaces that
+        are tailored to their specific needs and preferences.
+      </p>
+      <div class="section-stats">
+        <div class="stat">
+          <div class="stat-number">850+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">120+</div>
+          <div class="stat-label">Expert Designers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT SLIDER SECTION -->
+  <section class="project-slider-section">
+    <div class="section-header glass-header">
+      <h2>
+        Featured <span>Projects</span>
+      </h2>
+      <p class="section-subtitle">
+        Explore our latest architectural masterpieces
+      </p>
+    </div>
+
+
+    <div class="slider-container">
+      <div class="slider-track" id="slider-track"></div>
+    </div>
+
+    <!-- Glass Info Box -->
+    <div class="project-info-box">
+      <div class="left">
+        <span class="label">Latest Project</span>
+        <h2 id="project-title">Industrial Loft</h2>
+        <p id="project-year">Completed 2022</p>
+      </div>
+
+      <div class="right">
+        <div class="item">
+          <span class="label">Location</span>
+          <p id="project-location">New York, USA</p>
+        </div>
+        <div class="item">
+          <span class="label">Price</span>
+          <p id="project-price">$2.8M</p>
+        </div>
+        <div class="item">
+          <span class="label">Theme & Style</span>
+          <p id="project-theme">Industrial</p>
+        </div>
+        <div class="item">
+          <span class="label">Architect</span>
+          <p id="project-architect">William Stone</p>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button id="prev-btn" aria-label="Previous project">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="slider-indicators" id="slider-indicators"></div>
+        <button id="next-btn" aria-label="Next project">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTY LISTINGS SECTION -->
+  <section class="listings-section">
+    <div class="container">
+      <div class="prop-glass-wrap">
+        <h2 class="prop-title">
+          Featured <span class="prop-title-highlight">Properties</span>
+        </h2>
+        <p class="prop-subtext">
+          Discover luxury homes tailored to your lifestyle
+        </p>
+      </div>
+
+      <!-- Filters and Sort Section -->
+      <div class="filter-sort-container">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">
+            <i class="fas fa-th"></i> All Properties
+          </button>
+          <button class="filter-btn" data-filter="house">
+            <i class="fas fa-home"></i> Houses
+          </button>
+          <button class="filter-btn" data-filter="apartment">
+            <i class="fas fa-building"></i> Apartments
+          </button>
+          <button class="filter-btn" data-filter="villa">
+            <i class="fas fa-umbrella-beach"></i> Villas
+          </button>
+          <button class="filter-btn" data-filter="condo">
+            <i class="fas fa-city"></i> Condos
+          </button>
+        </div>
+
+        <div class="sort-container">
+          <span class="sort-label">Sort by:</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+            <option value="bedrooms">Most Bedrooms</option>
+            <option value="bathrooms">Most Bathrooms</option>
+          </select>
+          <button class="advanced-filter-btn" id="advancedFilterBtn">
+            <i class="fas fa-sliders-h"></i> Advanced Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="results-count">
+        Showing <span id="resultsCount">12</span> of <span>24</span> properties
+      </div>
+
+      <!-- Properties Grid -->
+      <div class="properties-grid" id="propertiesGrid">
+        <!-- Property cards will be dynamically generated here -->
+      </div>
+      </main>
+
+      <!-- Advanced Filter Modal -->
+      <div class="modal-overlay" id="modalOverlay">
+        <div class="advanced-modal">
+          <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-sliders-h"></i> Advanced Filters</h3>
+            <button class="close-modal" id="closeModal">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="modal-content">
+            <div class="filter-section">
+              <h3><i class="fas fa-dollar-sign"></i> Price Range</h3>
+              <div class="range-container">
+                <div class="range-labels">
+                  <span>Min: $100,000</span>
+                  <span>Max: $5,000,000+</span>
+                </div>
+                <input type="range" min="100000" max="5000000" value="100000" step="50000" class="range-slider"
+                  id="priceRange">
+                <div class="range-values">
+                  <span>Min: <span id="selectedPrice">$100,000</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h3><i class="fas fa-ruler-combined"></i> Square Footage</h3>
+              <div class="range-container">
+                <div class="range-labels">
+                  <span>Min: 500 sqft</span>
+                  <span>Max: 10,000+ sqft</span>
+                </div>
+                <input type="range" min="500" max="10000" value="500" step="100" class="range-slider" id="sqftRange">
+                <div class="range-values">
+                  <span>Min: <span id="selectedSqft">500 sqft</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h3><i class="fas fa-bed"></i> Bedrooms</h3>
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bedrooms" value="1" checked>
+                  <span>1 Bedroom <span class="count">8</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bedrooms" value="2" checked>
+                  <span>2 Bedrooms <span class="count">15</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bedrooms" value="3" checked>
+                  <span>3 Bedrooms <span class="count">12</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="bedrooms" value="4">
+                  <span>4+ Bedrooms <span class="count">7</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h3><i class="fas fa-building"></i> Property Type</h3>
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="type" value="house" checked>
+                  <span>Houses <span class="count">9</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="type" value="apartment" checked>
+                  <span> Apartments <span class="count">7</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="type" value="villa" checked>
+                  <span>Villas <span class="count">4</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="type" value="condo" checked>
+                  <span>Condos <span class="count">6</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h3><i class="fas fa-tag"></i> Status</h3>
+              <div class="radio-group">
+                <label class="radio-item">
+                  <input type="radio" name="status" value="all" checked>
+                  <span>All Properties</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="status" value="sale">
+                  <span>For Sale <span class="count">18</span></span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="status" value="rent">
+                  <span>For Rent <span class="count">6</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <h3><i class="fas fa-star"></i> Amenities</h3>
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="amenities" value="pool">
+                  <span>Swimming Pool <span class="count">7</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="amenities" value="garage">
+                  <span>Garage <span class="count">14</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="amenities" value="garden">
+                  <span>Garden <span class="count">9</span></span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="amenities" value="security">
+                  <span>24/7 Security <span class="count">11</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="modal-btn reset" id="resetFilters">
+              <i class="fas fa-redo"></i> Reset Filters
+            </button>
+            <button class="modal-btn apply" id="applyFilters">
+              <i class="fas fa-check-circle"></i> Apply Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property Detail Modal -->
+      <div class="modal-overlay" id="propertyDetailModal">
+        <div class="property-detail-modal">
+          <button class="close-modal" id="closePropertyModal">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="property-detail-content">
+            <div class="property-images">
+              <img
+                src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Property Main View" class="main-image" id="mainPropertyImage">
+              <div class="thumbnail-container">
+                <img
+                  src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Property View 1" class="thumbnail active"
+                  data-src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                <img
+                  src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Property View 2" class="thumbnail"
+                  data-src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                <img
+                  src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Property View 3" class="thumbnail"
+                  data-src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                <img
+                  src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Property View 4" class="thumbnail"
+                  data-src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+              </div>
+            </div>
+            <div class="property-main-info">
+              <div>
+                <div class="property-header">
+                  <span class="property-type" id="propertyDetailType">Villa</span>
+                  <h2 id="propertyDetailName">Modern Villa with Ocean View</h2>
+                  <div class="property-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="propertyDetailLocation">Malibu, CA</span>
+                  </div>
+                  <div class="property-price" id="propertyDetailPrice">
+                    $1,250,000
+                  </div>
+                </div>
+
+                <div class="property-stats">
+                  <div class="stat-item">
+                    <span class="stat-value" id="propertyDetailBedrooms">4</span>
+                    <span class="stat-label">Bedrooms</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-value" id="propertyDetailBathrooms">3</span>
+                    <span class="stat-label">Bathrooms</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-value" id="propertyDetailSqft">3,200</span>
+                    <span class="stat-label">Sq Ft</span>
+                  </div>
+                </div>
+
+                <div class="property-description">
+                  <h3>Property Description</h3>
+                  <p id="propertyDetailDescription">
+                    Experience luxury coastal living in this stunning modern villa with breathtaking ocean views.
+                    This architectural masterpiece features floor-to-ceiling windows that flood the interior with
+                    natural light
+                    and showcase panoramic views of the Pacific Ocean. The open-concept living area seamlessly connects
+                    to
+                    a spacious outdoor terrace perfect for entertaining. The gourmet kitchen boasts top-of-the-line
+                    appliances,
+                    custom cabinetry, and a large center island. The primary suite offers a private balcony, walk-in
+                    closet,
+                    and a spa-like bathroom with soaking tub and rainfall shower.
+                  </p>
+                </div>
+
+                <div class="property-amenities">
+                  <h3>Property Amenities</h3>
+                  <div class="amenities-grid" id="propertyDetailAmenities">
+                    <!-- Amenities will be populated by JavaScript -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="property-actions">
+                <button class="contact-agent-btn">
+                  <i class="fas fa-user"></i> Contact Agent
+                </button>
+                <button class="schedule-tour-btn">
+                  <i class="fas fa-calendar-alt"></i> Schedule Tour
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advanced Filter Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="advanced-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Advanced Filters</h2>
+        <button class="close-modal" id="closeModal">&times;</button>
+      </div>
+
+      <div class="modal-content">
+        <div class="filter-section">
+          <h3>Price Range</h3>
+          <input type="range" min="100000" max="5000000" value="500000" class="range-slider" id="priceRange">
+          <div class="range-values">
+            <span>$100,000</span>
+            <span>$5,000,000</span>
+          </div>
+          <p>Selected: <span id="selectedPrice">$500,000</span></p>
+        </div>
+
+        <div class="filter-section">
+          <h3>Bedrooms</h3>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="bedrooms" value="1" checked> 1 Bedroom
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="bedrooms" value="2" checked> 2 Bedrooms
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="bedrooms" value="3" checked> 3 Bedrooms
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="bedrooms" value="4"> 4+ Bedrooms
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Property Type</h3>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="type" value="house" checked> House
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="type" value="apartment" checked> Apartment
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="type" value="villa" checked> Villa
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="type" value="condo" checked> Condo
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Square Footage</h3>
+          <input type="range" min="500" max="5000" value="1000" class="range-slider" id="sqftRange">
+          <div class="range-values">
+            <span>500 sqft</span>
+            <span>5,000 sqft</span>
+          </div>
+          <p>Min: <span id="selectedSqft">1,000 sqft</span></p>
+        </div>
+
+        <div class="filter-section">
+          <h3>Property Status</h3>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="status" value="all" checked> All Properties
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="status" value="sale"> For Sale
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="status" value="rent"> For Rent
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h3>Amenities</h3>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="amenities" value="pool"> Swimming Pool
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="amenities" value="garage"> Garage
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="amenities" value="garden"> Garden
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="amenities" value="security"> Security System
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn reset" id="resetFilters">Reset Filters</button>
+        <button class="modal-btn apply" id="applyFilters">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ABOUT US SECTION -->
+  <section class="about-section">
+    <div class="container">
+      <!-- Hero Header -->
+      <div class="about-hero">
+        <div class="about-hero-content">
+          <div class="hero-badge">About VerstaMind</div>
+          <h1 class="about-title">Redefining <span>Luxury Living</span> Through Innovative Design</h1>
+          <p class="about-subtitle">For over 15 years, we've transformed spaces into extraordinary experiences, blending
+            architectural brilliance with unparalleled client service.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number1">15+</div>
+            <div class="stat-label">Years Excellence</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number1">850+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number1">98%</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Values -->
+      <div class="values-section">
+        <div class="section-Philosophy">
+          <div class="section-label">Our Philosophy</div>
+          <h2 class="section-title">Core <span>Values</span> That Define Us</h2>
+          <p class="section-subtitle">These principles guide every decision we make and every space we create</p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-gem"></i>
+            </div>
+            <h3 class="value-title">Excellence</h3>
+            <p class="value-desc">We pursue perfection in every detail, from architectural design to client service
+              delivery.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3 class="value-title">Innovation</h3>
+            <p class="value-desc">Pushing boundaries with cutting-edge design solutions and sustainable technologies.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3 class="value-title">Integrity</h3>
+            <p class="value-desc">Transparent communication and ethical practices form the foundation of every
+              relationship.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3 class="value-title">Passion</h3>
+            <p class="value-desc">We love what we do, and that passion translates into extraordinary results for our
+              clients.</p>
+          </div>
+        </div>
+      </div>
+      <!-- CTA  -->
+      <div class="about-cta reveal">
+        <div class="cta-content reveal-left">
+          <h2 class="cta-title">
+            Ready to Create Your <span>Dream Space?</span>
+          </h2>
+          <p class="cta-text">
+            Let's discuss your vision and bring it to life.
+          </p>
+          <div class="cta-buttons">
+            <button class="btn-primary">Schedule Consultation</button>
+            <button class="btn-secondary">Call Us Now</button>
+          </div>
+        </div>
+
+        <div class="cta-image reveal-right">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c" />
+        </div>
+      </div>
+
+
+      <!-- Leadership Team -->
+      <div class="team-section">
+        <div class="Leadership-header">
+          <div class="Leadership-label">Meet Our Experts</div>
+          <h2 class="Leadership-title">Leadership <span>Team</span></h2>
+          <p class="Leadership-subtitle">Visionary leaders driving innovation in luxury real estate</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-image">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+                alt="Alex Morgan">
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Alex Morgan</h3>
+              <p class="team-role">Founder & CEO</p>
+              <p class="team-desc">With 20+ years in luxury real estate, Alex's visionary leadership has shaped our
+                company's success.</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-image">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+                alt="Sophia Chen">
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Sophia Chen</h3>
+              <p class="team-role">Chief Design Officer</p>
+              <p class="team-desc">Award-winning architect with a passion for sustainable and innovative design
+                solutions.</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-image">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+                alt="Marcus Johnson">
+              <div class="team-social">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Marcus Johnson</h3>
+              <p class="team-role">VP of Operations</p>
+              <p class="team-desc">Ensures seamless project execution and maintains our high standards of quality.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact-hero">
+    <div class="contact-hero-content">
+      <span class="tagline">Contact Us</span>
+      <h1>Let’s <span>Talk</span></h1>
+      <p>We’re here to help you find your perfect luxury property.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <div class="contact-wrapper">
+
+      <div class="contact-info animate">
+        <h2>Get in Touch</h2>
+
+        <div class="info-item">
+          <span>Email</span>
+          <p>info@luxuryestate.com</p>
+        </div>
+
+        <div class="info-item">
+          <span>Phone</span>
+          <p>+1 234 567 890</p>
+        </div>
+
+        <div class="info-item">
+          <span>Office</span>
+          <p>New York, USA</p>
+        </div>
+      </div>
+
+      <div class="contact-form animate">
+        <h2>Send Message</h2>
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section">
+    <iframe src="https://www.google.com/maps?q=New%20York%20USA&output=embed" loading="lazy">
+    </iframe>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+
+      <!-- Top Section -->
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-box">V</span>
+            <span class="logo-text">VerstaMind</span>
+          </div>
+          <p class="footer-tagline">Redefining luxury living through innovative design and unparalleled service.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div class="link-column">
+            <h3 class="link-title">Quick Links</h3>
+            <ul class="link-list">
+              <li><a href="#" class="footer-link">Find Properties</a></li>
+              <li><a href="#" class="footer-link">Sell Your Property</a></li>
+              <li><a href="#" class="footer-link">Mortgage Calculator</a></li>
+              <li><a href="#" class="footer-link">Market Insights</a></li>
+              <li><a href="#" class="footer-link">Virtual Tours</a></li>
+            </ul>
+          </div>
+
+          <div class="link-column">
+            <h3 class="link-title">Company</h3>
+            <ul class="link-list">
+              <li><a href="#" class="footer-link">About Us</a></li>
+              <li><a href="#" class="footer-link">Our Team</a></li>
+              <li><a href="#" class="footer-link">Careers</a></li>
+              <li><a href="#" class="footer-link">Press & Media</a></li>
+              <li><a href="#" class="footer-link">Testimonials</a></li>
+            </ul>
+          </div>
+
+          <div class="link-column">
+            <h3 class="link-title">Resources</h3>
+            <ul class="link-list">
+              <li><a href="#" class="footer-link">Buying Guide</a></li>
+              <li><a href="#" class="footer-link">Selling Guide</a></li>
+              <li><a href="#" class="footer-link">Blog & Articles</a></li>
+              <li><a href="#" class="footer-link">FAQ</a></li>
+              <li><a href="#" class="footer-link">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-newsletter">
+          <h3 class="newsletter-title">Stay Updated</h3>
+          <p class="newsletter-text">Subscribe to our newsletter for luxury property insights.</p>
+          <form class="newsletter-form">
+            <div class="input-group">
+              <input type="email" placeholder="Your email address" required>
+              <button type="submit" class="subscribe-btn">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+            <div class="newsletter-note">
+              <i class="fas fa-shield-alt"></i>
+              We respect your privacy. Unsubscribe anytime.
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="footer-divider"></div>
+
+
+      <!-- Bottom Section -->
+      <div class="footer-bottom">
+        <div class="copyright">
+          <p>© 2024 VerstaMind. All rights reserved.</p>
+        </div>
+
+        <div class="legal-links">
+          <a href="#" class="legal-link">Privacy Policy</a>
+          <span class="separator">•</span>
+          <a href="#" class="legal-link">Terms of Service</a>
+          <span class="separator">•</span>
+          <a href="#" class="legal-link">Cookie Policy</a>
+          <span class="separator">•</span>
+          <a href="#" class="legal-link">Accessibility</a>
+        </div>
+
+        <div class="payment-methods">
+          <i class="fab fa-cc-visa" title="Visa"></i>
+          <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+          <i class="fab fa-cc-amex" title="American Express"></i>
+          <i class="fab fa-cc-paypal" title="PayPal"></i>
+          <i class="fas fa-university" title="Bank Transfer"></i>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <div class="hero-stat-container">
+    <div class="hero-stat-card">
+      <div class="stat-content">
+        <span class="stat-label1">Premium Properties</span>
+        <span class="stat-by">By <span class="stat-name">Subhan</span></span>
+
+      </div>
+      <div class="stat-icon">
+        <i class="fa fa-home"></i>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const dot = document.querySelector(".cursor-dot");
+    const ring = document.querySelector(".cursor-ring");
+
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      dot.style.left = mouseX + "px";
+      dot.style.top = mouseY + "px";
+    });
+
+    function animate() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+
+      ring.style.left = ringX + "px";
+      ring.style.top = ringY + "px";
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
